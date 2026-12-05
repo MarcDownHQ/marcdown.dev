@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { apps, company, inTheWorks, ui, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<Base lang={lang} route="home" description={t.tagline}>
+  <section class="hero">
+    <h1><span class="md" aria-hidden="true">#</span><span class="word">{company.name}</span></h1>
+    <p class="lede">{t.tagline}</p>
+  </section>
+
+  <section aria-labelledby="apps">
+    <h2 id="apps"><span class="md" aria-hidden="true">##</span>{t.apps}</h2>
+    <ul class="apps">
+      {
+        apps.map((app) => (
+          <li>
+            <span class="md" aria-hidden="true">-</span>
+            <span class="pic" data-src={app.icon}>
+              <img src={app.icon} alt="" width="64" height="64" loading="lazy" />
+            </span>
+            <div class="body">
+              <h3 data-icon={app.icon}>
+                <strong>{app.name}</strong>
+              </h3>
+              <p>{app.blurb[lang]}</p>
+              <p class="meta">
+                <span class="visually-hidden">{t.platforms}: </span>
+                <span>{app.platforms.join(', ')}</span>
+                {app.source && <a href={app.source}>{t.source}</a>}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="wip">
+    <h2 id="wip"><span class="md" aria-hidden="true">##</span>{t.wip}</h2>
+    <ul class="wip">
+      {
+        inTheWorks.map((name) => (
+          <li>
+            <span class="md" aria-hidden="true">- [ ]</span>
+            {name}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note"><em>{t.wipNote}</em></p>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact"><span class="md" aria-hidden="true">##</span>{t.contact}</h2>
+    <p>{t.contactNote}</p>
+    <p class="mail">
+      <span class="md" aria-hidden="true">&lt;</span><a class="auto" href={`mailto:${company.email}`}
+        >{company.email}</a
+      ><span class="md tail" aria-hidden="true">&gt;</span>
+    </p>
+  </section>
+</Base>

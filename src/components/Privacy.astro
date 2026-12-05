@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, ui, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const fr = lang === 'fr';
+const mail = `mailto:${company.email}`;
+---
+
+<Base
+  lang={lang}
+  route="privacy"
+  title={t.privacy}
+  description={fr
+    ? 'Comment MarcDown traite les données personnelles.'
+    : 'How MarcDown handles personal data.'}
+>
+  <article class="prose">
+    <h1><span class="md" aria-hidden="true">#</span>{fr ? 'Politique de confidentialité' : 'Privacy policy'}</h1>
+    <p class="updated">{fr ? 'Mise à jour le 4 décembre 2026.' : 'Last updated 4 December 2026.'}</p>
+
+    {
+      fr ? (
+        <>
+          <h2><span class="md" aria-hidden="true">##</span>Responsable du traitement</h2>
+          <p>
+            {company.name} SAS. Pour toute question sur vos données :{' '}
+            <a href={mail}>{company.email}</a>.
+          </p>
+
+          <h2><span class="md" aria-hidden="true">##</span>Ce site</h2>
+          <ul>
+            <li>Aucun cookie, aucune mesure d'audience, aucun traceur publicitaire.</li>
+            <li>Les polices sont servies par le site lui-même : aucune requête vers un service tiers.</li>
+            <li>
+              Si vous changez de langue, ce choix est gardé dans votre navigateur (stockage local). Il n'est jamais
+              envoyé.
+            </li>
+            <li>
+              Le site est hébergé par GitHub Pages. GitHub peut enregistrer l'adresse IP des visiteurs pour la sécurité
+              et le fonctionnement du service, selon sa{' '}
+              <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">
+                déclaration de confidentialité
+              </a>
+              .
+            </li>
+          </ul>
+
+          <h2><span class="md" aria-hidden="true">##</span>Quand vous nous écrivez</h2>
+          <p>
+            Nous utilisons votre adresse et votre message uniquement pour vous répondre. Ils sont conservés le temps
+            de l'échange, puis au plus trois ans après le dernier contact.
+          </p>
+
+          <h2><span class="md" aria-hidden="true">##</span>Nos applications</h2>
+          <p>
+            Chaque application qui traite des données personnelles a sa propre politique de confidentialité, publiée
+            sur ce site et liée depuis sa fiche sur les stores.
+          </p>
+
+          <h2><span class="md" aria-hidden="true">##</span>Vos droits</h2>
+          <p>
+            Vous pouvez demander l'accès à vos données, leur rectification, leur effacement ou leur portabilité, et
+            vous opposer à leur traitement, en écrivant à <a href={mail}>{company.email}</a>. Vous pouvez aussi
+            déposer une réclamation auprès de la <a href="https://www.cnil.fr">CNIL</a>.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2><span class="md" aria-hidden="true">##</span>Data controller</h2>
+          <p>
+            {company.name} SAS. For any question about your data:{' '}
+            <a href={mail}>{company.email}</a>.
+          </p>
+
+          <h2><span class="md" aria-hidden="true">##</span>This website</h2>
+          <ul>
+            <li>No cookies, no analytics, no advertising trackers.</li>
+            <li>Fonts are served by the site itself, so no request goes to a third party.</li>
+            <li>If you switch language, the choice is kept in your browser's local storage. It is never sent.</li>
+            <li>
+              The site is hosted on GitHub Pages. GitHub may log visitors' IP addresses to secure and run the service,
+              as described in its{' '}
+              <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">
+                privacy statement
+              </a>
+              .
+            </li>
+          </ul>
+
+          <h2><span class="md" aria-hidden="true">##</span>When you email us</h2>
+          <p>
+            We use your address and message only to reply to you. They are kept for the duration of the conversation,
+            and at most three years after the last contact.
+          </p>
+
+          <h2><span class="md" aria-hidden="true">##</span>Our apps</h2>
+          <p>
+            Every app that handles personal data has its own privacy policy, published on this site and linked from its
+            store listing.
+          </p>
+
+          <h2><span class="md" aria-hidden="true">##</span>Your rights</h2>
+          <p>
+            You can ask to access, correct, delete or export your data, or object to its processing, by writing to{' '}
+            <a href={mail}>{company.email}</a>. You can also complain to the French data protection authority, the{' '}
+            <a href="https://www.cnil.fr/en">CNIL</a>.
+          </p>
+        </>
+      )
+    }
+  </article>
+</Base>

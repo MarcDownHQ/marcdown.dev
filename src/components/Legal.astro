@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, host, ui, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const fr = lang === 'fr';
+---
+
+<Base
+  lang={lang}
+  route="legal"
+  title={t.legal}
+  description={fr ? 'Mentions légales du site marcdown.dev.' : 'Legal notice for marcdown.dev.'}
+>
+  <article class="prose">
+    <h1><span class="md" aria-hidden="true">#</span>{t.legal}</h1>
+
+    <h2><span class="md" aria-hidden="true">##</span>{fr ? 'Éditeur' : 'Publisher'}</h2>
+    <dl>
+      <dt><strong>{fr ? 'Dénomination' : 'Company name'}</strong></dt>
+      <dd>{company.name}</dd>
+      <dt><strong>{fr ? 'Forme' : 'Legal form'}</strong></dt>
+      <dd>{company.form[lang]}</dd>
+      <dt><strong>{fr ? 'Capital social' : 'Share capital'}</strong></dt>
+      <dd>{company.capital[lang]}</dd>
+      <dt><strong>{fr ? 'Immatriculation' : 'Registration'}</strong></dt>
+      <dd>{company.rcs}</dd>
+      <dt><strong>EUID</strong></dt>
+      <dd>{company.euid}</dd>
+      <dt><strong>{fr ? 'Contact' : 'Email'}</strong></dt>
+      <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+    </dl>
+
+    <h2><span class="md" aria-hidden="true">##</span>{fr ? 'Hébergement' : 'Hosting'}</h2>
+    <p>
+      {host.name}, {host.address}. <a href={host.url}>{host.url.replace('https://', '')}</a>
+    </p>
+
+    <h2><span class="md" aria-hidden="true">##</span>{fr ? 'Propriété intellectuelle' : 'Intellectual property'}</h2>
+    {
+      fr ? (
+        <p>
+          Les noms, logos, textes et images de ce site appartiennent à {company.name} ou à leurs auteurs respectifs.
+          Toute reproduction sans autorisation est interdite, sauf mention contraire. Le code source des projets
+          publiés sur GitHub est soumis à la licence indiquée dans chaque dépôt.
+        </p>
+      ) : (
+        <p>
+          The names, logos, text and images on this site belong to {company.name} or to their respective authors. They
+          may not be reproduced without permission unless stated otherwise. The source code of projects published on
+          GitHub is covered by the licence stated in each repository.
+        </p>
+      )
+    }
+  </article>
+</Base>

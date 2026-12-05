@@ -1,0 +1,139 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource/martian-mono/400.css';
+import '@fontsource/martian-mono/700.css';
+import '../styles/global.css';
+import { company, routes, ui, type Lang, type Route } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  route: Route;
+  title?: string;
+  description: string;
+}
+
+const { lang, route, title, description } = Astro.props;
+const other: Lang = lang === 'en' ? 'fr' : 'en';
+const t = ui[lang];
+const site = 'https://marcdown.dev';
+const pageTitle = title ? `${title} | ${company.name}` : company.name;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={site + routes[route][lang]} />
+    <link rel="alternate" hreflang="en" href={site + routes[route].en} />
+    <link rel="alternate" hreflang="fr" href={site + routes[route].fr} />
+    <link rel="alternate" hreflang="x-default" href={site + routes[route].en} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site + routes[route][lang]} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'fr_FR'} />
+    {
+      lang === 'en' && (
+        <script is:inline define:vars={{ target: routes[route].fr }}>
+          try {
+            const chosen = localStorage.getItem('lang');
+            const first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            if (!chosen && /^fr\b/i.test(first)) location.replace(target);
+          } catch {}
+        </script>
+      )
+    }
+    <script is:inline define:vars={{ home: route === 'home' }}>
+      const root = document.documentElement;
+      let source = false;
+      try {
+        source = localStorage.getItem('view') === 'source';
+      } catch {}
+      if (source) root.classList.add('source');
+      let booted = true;
+      try {
+        booted = sessionStorage.getItem('booted') === '1';
+      } catch {}
+      if (home && !source && !booted && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('boot');
+      }
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href={routes.home[lang]}>{company.name}</a>
+      <div class="view" role="group" aria-label={t.view}>
+        <button type="button" data-view="page" aria-pressed="true">{t.viewPage}</button>
+        <button type="button" data-view="source" aria-pressed="false">{t.viewSource}</button>
+      </div>
+      <a
+        class="switch"
+        href={routes[route][other]}
+        hreflang={other}
+        lang={other}
+        title={ui[other].switchTitle}
+        data-lang={other}>{other.toUpperCase()}</a
+      >
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>© {year} {company.name} SAS</p>
+      <nav>
+        <a href={routes.legal[lang]}>{t.legal}</a>
+        <a href={routes.privacy[lang]}>{t.privacy}</a>
+      </nav>
+    </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const buttons = document.querySelectorAll('[data-view]');
+        const sync = () => {
+          const source = root.classList.contains('source');
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'source') === source)));
+        };
+        const morph = (change) => {
+          if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.startViewTransition(change);
+          } else {
+            change();
+          }
+        };
+        sync();
+        buttons.forEach((b) =>
+          b.addEventListener('click', () => {
+            const source = b.dataset.view === 'source';
+            if (source === root.classList.contains('source')) return;
+            morph(() => {
+              root.classList.remove('boot');
+              root.classList.toggle('source', source);
+              sync();
+            });
+            try {
+              localStorage.setItem('view', source ? 'source' : 'page');
+            } catch {}
+          }),
+        );
+        document.querySelectorAll('[data-lang]').forEach((a) =>
+          a.addEventListener('click', () => {
+            try {
+              localStorage.setItem('lang', a.dataset.lang);
+            } catch {}
+          }),
+        );
+        if (root.classList.contains('boot')) {
+          try {
+            sessionStorage.setItem('booted', '1');
+          } catch {}
+          setTimeout(() => morph(() => root.classList.remove('boot')), 1500);
+        }
+      })();
+    </script>
+  </body>
+</html>
