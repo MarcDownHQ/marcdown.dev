@@ -34,6 +34,7 @@ const t = ui[lang];
               <p class="meta">
                 <span class="visually-hidden">{t.platforms}: </span>
                 <span>{app.platforms.join(', ')}</span>
+                {app.site && <a href={app.site.url}>{app.site.kind === 'app' ? t.openApp : t.website}</a>}
                 {app.source && <a href={app.source}>{t.source}</a>}
               </p>
             </div>

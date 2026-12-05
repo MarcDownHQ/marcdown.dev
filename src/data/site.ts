@@ -23,6 +23,7 @@ export type App = {
   icon: string;
   platforms: string[];
   blurb: Text;
+  site?: { url: string; kind: 'website' | 'app' };
   source?: string;
 };
 
@@ -36,6 +37,7 @@ export const apps: App[] = [
       en: 'Predict football scores with your friends and earn points for how close you get.',
       fr: 'Pronostiquez les scores de foot entre amis et marquez des points selon votre précision.',
     },
+    site: { url: 'https://goal.arzaroth.com', kind: 'app' },
     source: 'https://github.com/MarcDownHQ/Nostragoalus',
   },
   {
@@ -69,6 +71,7 @@ export const apps: App[] = [
       en: 'Scan documents with your phone, then share, save or print them as a PDF or as photos.',
       fr: 'Numérisez vos documents avec votre téléphone, puis partagez, enregistrez ou imprimez-les en PDF ou en photos.',
     },
+    site: { url: 'https://blossom.arzaroth.com', kind: 'website' },
   },
   {
     id: 'yaek',
@@ -79,6 +82,7 @@ export const apps: App[] = [
       en: 'Read Thai offline: every word separated, sounded out with its tone and translated into English.',
       fr: 'Lisez le thaï hors ligne : chaque mot séparé, prononcé avec son ton et traduit en anglais.',
     },
+    site: { url: 'https://yaek.arzaroth.com', kind: 'website' },
   },
   {
     id: 'wyrmyon',
@@ -123,6 +127,8 @@ export const ui = {
     contact: 'Contact',
     contactNote: 'Questions, support or business enquiries:',
     source: 'Source code',
+    website: 'Website',
+    openApp: 'Open the app',
     legal: 'Legal notice',
     privacy: 'Privacy',
     switchLabel: 'Français',
@@ -141,6 +147,8 @@ export const ui = {
     contact: 'Contact',
     contactNote: 'Questions, assistance ou demandes professionnelles :',
     source: 'Code source',
+    website: 'Site web',
+    openApp: "Ouvrir l'app",
     legal: 'Mentions légales',
     privacy: 'Confidentialité',
     switchLabel: 'English',
