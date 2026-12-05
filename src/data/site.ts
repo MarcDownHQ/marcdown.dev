@@ -49,6 +49,7 @@ export const apps: App[] = [
       en: 'A fast, native chat client for Rocket.Chat and Mattermost, with all your accounts side by side.',
       fr: 'Un client de messagerie natif et rapide pour Rocket.Chat et Mattermost, avec tous vos comptes côte à côte.',
     },
+    site: { url: 'https://marcdownhq.github.io/rocket-vibe-website/', kind: 'website' },
     source: 'https://github.com/MarcDownHQ/rocket-vibe',
   },
   {
