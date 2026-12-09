@@ -12,9 +12,9 @@ export const company = {
 };
 
 export const host = {
-  name: 'GitHub, Inc.',
-  address: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States',
-  url: 'https://github.com',
+  name: 'Cloudflare, Inc.',
+  address: '101 Townsend Street, San Francisco, CA 94107, United States',
+  url: 'https://www.cloudflare.com',
 };
 
 export type App = {
