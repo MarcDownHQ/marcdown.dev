@@ -49,7 +49,7 @@ export const apps: App[] = [
       en: 'A fast, native chat client for Rocket.Chat and Mattermost, with all your accounts side by side.',
       fr: 'Un client de messagerie natif et rapide pour Rocket.Chat et Mattermost, avec tous vos comptes côte à côte.',
     },
-    site: { url: 'https://marcdownhq.github.io/rocket-vibe-website/', kind: 'website' },
+    site: { url: 'https://rocket-vibe.marcdown.dev', kind: 'website' },
     source: 'https://github.com/MarcDownHQ/rocket-vibe',
   },
   {
@@ -72,7 +72,7 @@ export const apps: App[] = [
       en: 'Scan documents with your phone, then share, save or print them as a PDF or as photos.',
       fr: 'Numérisez vos documents avec votre téléphone, puis partagez, enregistrez ou imprimez-les en PDF ou en photos.',
     },
-    site: { url: 'https://blossom.arzaroth.com', kind: 'website' },
+    site: { url: 'https://blossom.marcdown.dev', kind: 'website' },
   },
   {
     id: 'yaek',
@@ -83,7 +83,7 @@ export const apps: App[] = [
       en: 'Read Thai offline: every word separated, sounded out with its tone and translated into English.',
       fr: 'Lisez le thaï hors ligne : chaque mot séparé, prononcé avec son ton et traduit en anglais.',
     },
-    site: { url: 'https://yaek.arzaroth.com', kind: 'website' },
+    site: { url: 'https://yaek.marcdown.dev', kind: 'website' },
   },
   {
     id: 'wyrmyon',
