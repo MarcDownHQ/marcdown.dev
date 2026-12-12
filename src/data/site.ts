@@ -105,6 +105,7 @@ export const apps: App[] = [
       en: 'Online coinche for four friends, cameras on, played with your own house rules.',
       fr: 'La coinche en ligne entre amis, caméras allumées, avec vos propres règles maison.',
     },
+    site: { url: 'https://coincherie.marcdown.dev', kind: 'website' },
   },
 ];
 
