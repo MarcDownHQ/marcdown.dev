@@ -37,7 +37,7 @@ export const apps: App[] = [
       en: 'Predict football scores with your friends and earn points for how close you get.',
       fr: 'Pronostiquez les scores de foot entre amis et marquez des points selon votre précision.',
     },
-    site: { url: 'https://goal.arzaroth.com', kind: 'app' },
+    site: { url: 'https://nostragoalus.marcdown.dev', kind: 'website' },
     source: 'https://github.com/MarcDownHQ/Nostragoalus',
   },
   {
